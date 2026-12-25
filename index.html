@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandma Friendly Family Album</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 320px; text-align: center; }
+        input { font-size: 1.5rem; width: 150px; text-align: center; letter-spacing: 0.5rem; margin: 1rem 0; padding: 0.5rem; }
+        button { background: #4f46e5; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #4338ca; }
+        .hidden { display: none; }
+        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem; }
+        .gallery img { width: 100%; border-radius: 6px; }
+        .error { color: #dc2626; font-size: 0.875rem; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- PIN Entry View (Grandma Friendly) -->
+    <div id="auth-view">
+        <h2>Family Album</h2>
+        <p>Enter the 4-digit PIN given by your children to view photos.</p>
+        <input type="password" id="pin-input" maxlength="4" placeholder="••••">
+        <br>
+        <button onclick="verifyPin()">Open Album</button>
+        <div id="error-msg" class="error"></div>
+    </div>
+
+    <!-- Protected Album View -->
+    <div id="album-view" class="hidden">
+        <h2>Our Memories</h2>
+        <p>Welcome! Here are the latest family photos.</p>
+        <div class="gallery">
+            <img src="https://picsum.photos/seed/family1/150" alt="Memory 1">
+            <img src="https://picsum.photos/seed/family2/150" alt="Memory 2">
+        </div>
+        <br>
+        <button onclick="lockAlbum()" style="background: #6b7280;">Lock Again</button>
+    </div>
+</div>
+
+<script>
+    // Hardcoded simple 4-digit PIN representing backend storage logic
+    const CORRECT_PIN = "1923";
+
+    function verifyPin() {
+        const inputPin = document.getElementById('pin-input').value;
+        const errorMsg = document.getElementById('error-msg');
+
+        // Simple client-side validation simulation
+        if (inputPin === CORRECT_PIN) {
+            document.getElementById('auth-view').classList.add('hidden');
+            document.getElementById('album-view').classList.remove('hidden');
+            errorMsg.textContent = '';
+        } else {
+            errorMsg.textContent = 'Incorrect PIN. Try again!';
+            document.getElementById('pin-input').value = '';
+        }
+    }
+
+    function lockAlbum() {
+        document.getElementById('album-view').classList.add('hidden');
+        document.getElementById('auth-view').classList.remove('hidden');
+        document.getElementById('pin-input').value = '';
+    }
+</script>
+
+</body>
+</html>
